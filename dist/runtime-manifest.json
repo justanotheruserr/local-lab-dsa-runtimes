@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 2,
+  "name": "local-lab-dsa-runtimes",
+  "version": "0.1.0",
+  "cacheName": "local-lab-dsa-runtimes-v0.1.0",
+  "bundle": {
+    "url": "https://cdn.jsdelivr.net/gh/justanotheruserr/local-lab-dsa-runtimes@v0.1.0/dist/local-lab-dsa-runtimes.js",
+    "sha256": "8a24af8a96cc373c437687ce9b93540580fac3323c564c5ec9ac808b52fd3b1d"
+  },
+  "engines": {
+    "cpp": {
+      "implementation": "Clang 8 + libc++ + WASI",
+      "standard": "C++17",
+      "interactiveStdin": true,
+      "assets": {
+        "clang": {
+          "url": "https://raw.githubusercontent.com/justanotheruserr/local-lab-dsa-runtimes/v0.1.0/assets/clang.wasm",
+          "sha256": "2a466f0e990329d3230b869d04fc20803eae96a7feb3a3f6c93e25a77b8aed1d"
+        },
+        "linker": {
+          "url": "https://raw.githubusercontent.com/justanotheruserr/local-lab-dsa-runtimes/v0.1.0/assets/wasm-ld.wasm",
+          "sha256": "36419ed202011765222098d7701218378b67f634d50f0a4625059ae2c9860f48"
+        },
+        "fileSystem": {
+          "url": "https://raw.githubusercontent.com/justanotheruserr/local-lab-dsa-runtimes/v0.1.0/assets/clang-fs.tar.gz",
+          "sha256": "7ed12063619882e4dfa710ab371fc91848b256f85a4075747e8bd5c167902b50"
+        }
+      }
+    },
+    "java": {
+      "implementation": "javac + CheerpJ OpenJDK",
+      "standard": "Java 8 compiler with CheerpJ 4.3 runtime",
+      "interactiveStdin": "host-replay",
+      "loaderUrl": "https://cjrtnc.leaningtech.com/4.3/loader.js",
+      "tools": {
+        "url": "https://raw.githubusercontent.com/justanotheruserr/local-lab-dsa-runtimes/v0.1.0/assets/tools.jar",
+        "sha256": "d7c44c575209ffec22ed6ca40f2a3ef0e0b710c303d1bf8c51cbc937ea29942a"
+      }
+    },
+    "python": {
+      "implementation": "Pyodide",
+      "version": "0.27.7",
+      "scriptUrl": "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js",
+      "indexUrl": "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/"
+    },
+    "javascript": {
+      "implementation": "Dedicated browser Worker",
+      "timeoutMs": 5000
+    },
+    "html": {
+      "implementation": "Sandboxed iframe"
+    }
+  }
+}

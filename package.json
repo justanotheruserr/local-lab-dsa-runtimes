@@ -1,0 +1,38 @@
+{
+  "name": "local-lab-dsa-runtimes",
+  "version": "0.1.0",
+  "description": "Browser-native runtime adapters for DSA-focused C++, Java, Python and JavaScript execution",
+  "type": "module",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "main": "./dist/local-lab-dsa-runtimes.js",
+  "module": "./dist/local-lab-dsa-runtimes.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/local-lab-dsa-runtimes.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build && tsc --emitDeclarationOnly && node scripts/write-manifest.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check": "tsc --noEmit && npm test && npm run build"
+  },
+  "dependencies": {
+    "@obsidize/tar-browserify": "6.3.2",
+    "@runno/wasi": "0.10.0",
+    "pako": "2.1.0"
+  },
+  "devDependencies": {
+    "@types/pako": "2.0.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.6"
+  }
+}
