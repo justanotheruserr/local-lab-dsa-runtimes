@@ -2,7 +2,7 @@ import { Archive } from "@obsidize/tar-browserify";
 import type { BinaryWASIFS } from "@runno/wasi";
 import { inflate } from "pako";
 
-const CACHE_NAME = "local-lab-dsa-runtimes-v0.1.0";
+const CACHE_NAME = "local-lab-dsa-runtimes-v0.2.0";
 
 function toHex(bytes: ArrayBuffer): string {
   return Array.from(new Uint8Array(bytes))
@@ -54,6 +54,21 @@ export async function fetchVerifiedAsset(
     );
   }
 
+  return bytes;
+}
+
+export async function fetchVerifiedGzipAsset(
+  url: string,
+  compressedSha256: string,
+  uncompressedSha256: string
+): Promise<ArrayBuffer> {
+  const compressed = await fetchVerifiedAsset(url, compressedSha256);
+  const inflated = inflate(new Uint8Array(compressed));
+  const bytes = inflated.buffer.slice(
+    inflated.byteOffset,
+    inflated.byteOffset + inflated.byteLength
+  ) as ArrayBuffer;
+  await verifySha256(bytes, uncompressedSha256);
   return bytes;
 }
 

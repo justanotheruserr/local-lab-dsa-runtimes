@@ -4,12 +4,12 @@ import { basename, resolve } from "node:path";
 
 const owner = "justanotheruserr";
 const repository = "local-lab-dsa-runtimes";
-const version = "0.1.0";
+const version = "0.2.0";
 const ref = `v${version}`;
 const rawBase = `https://raw.githubusercontent.com/${owner}/${repository}/${ref}`;
 const jsdelivrBase = `https://cdn.jsdelivr.net/gh/${owner}/${repository}@${ref}`;
 
-const assets = ["clang.wasm", "wasm-ld.wasm", "clang-fs.tar.gz", "tools.jar"];
+const assets = ["clang.wasm", "clang.wasm.gz", "wasm-ld.wasm", "wasm-ld.wasm.gz", "clang-fs.tar.gz", "tools.jar"];
 const integrity = {};
 for (const asset of assets) {
   const bytes = await readFile(resolve("assets", asset));
@@ -32,8 +32,20 @@ const manifest = {
       standard: "C++17",
       interactiveStdin: true,
       assets: {
-        clang: { url: `${rawBase}/assets/clang.wasm`, sha256: integrity["clang.wasm"] },
-        linker: { url: `${rawBase}/assets/wasm-ld.wasm`, sha256: integrity["wasm-ld.wasm"] },
+        clang: {
+          url: `${jsdelivrBase}/assets/clang.wasm.gz`,
+          sha256: integrity["clang.wasm.gz"],
+          uncompressedSha256: integrity["clang.wasm"],
+          compression: "gzip",
+          downloadBytes: (await readFile(resolve("assets", "clang.wasm.gz"))).byteLength
+        },
+        linker: {
+          url: `${jsdelivrBase}/assets/wasm-ld.wasm.gz`,
+          sha256: integrity["wasm-ld.wasm.gz"],
+          uncompressedSha256: integrity["wasm-ld.wasm"],
+          compression: "gzip",
+          downloadBytes: (await readFile(resolve("assets", "wasm-ld.wasm.gz"))).byteLength
+        },
         fileSystem: { url: `${rawBase}/assets/clang-fs.tar.gz`, sha256: integrity["clang-fs.tar.gz"] }
       }
     },

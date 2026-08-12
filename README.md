@@ -21,10 +21,10 @@ import {
   runPython,
   runJavaScript,
   mountHtmlPreview
-} from "https://cdn.jsdelivr.net/gh/justanotheruserr/local-lab-dsa-runtimes@v0.1.0/dist/local-lab-dsa-runtimes.js";
+} from "https://cdn.jsdelivr.net/gh/justanotheruserr/local-lab-dsa-runtimes@v0.2.0/dist/local-lab-dsa-runtimes.js";
 ```
 
-Large WebAssembly and Java compiler assets are fetched from immutable GitHub tag URLs. Every asset is checked with SHA-256 before execution and cached in the browser. The JavaScript bundle is small enough for jsDelivr.
+Large WebAssembly and Java compiler assets are fetched from immutable GitHub tag URLs. Every asset is checked with SHA-256 before execution and cached in the browser. Clang and the linker are delivered as gzip-compressed files through jsDelivr then decompressed locally. This cuts their combined transfer from about 48 MB to about 16.6 MB.
 
 ## Interactive C++ example
 
@@ -56,7 +56,7 @@ This project does not claim to have invented a new C++ compiler or JVM. It packa
 - CheerpJ is loaded from Leaning Technologies because its community runtime is not self-hostable under the free license. The adapter and `javac` tools archive are versioned here.
 - Java prompt-time input should be implemented by the host UI with replay of accumulated input. The adapter accepts the accumulated buffer.
 - Pyodide packages must be pure Python or available as Pyodide-compatible wheels.
-- Initial downloads are large. Later runs use Cache Storage.
+- Full Clang requires an approximately 18.3 MB first download including the C++ filesystem. Later runs use Cache Storage and the in-memory toolchain is reused for the lifetime of the page.
 
 ## Development
 
