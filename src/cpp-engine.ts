@@ -1,6 +1,6 @@
 import { WASIWorkerHost, type WASIFS } from "@runno/wasi";
 import { ASSETS } from "./config";
-import { bytesToBlobUrl, extractTarGz, fetchVerifiedAsset } from "./assets";
+import { bytesToBlobUrl, extractTarGz, fetchVerifiedAsset, fetchVerifiedGzipAsset } from "./assets";
 import { CompilationError, type RunResult, type RuntimeCallbacks } from "./types";
 
 const timestamp = () => {
@@ -9,6 +9,7 @@ const timestamp = () => {
 };
 
 let cppBaseFileSystemPromise: Promise<WASIFS> | undefined;
+let cppToolchainPromise: Promise<{ clang: ArrayBuffer; linker: ArrayBuffer }> | undefined;
 
 async function getCppBaseFileSystem(): Promise<WASIFS> {
   cppBaseFileSystemPromise ??= fetchVerifiedAsset(
@@ -16,6 +17,22 @@ async function getCppBaseFileSystem(): Promise<WASIFS> {
     ASSETS.cppFileSystem.sha256
   ).then(extractTarGz);
   return cppBaseFileSystemPromise;
+}
+
+async function getCppToolchain(): Promise<{ clang: ArrayBuffer; linker: ArrayBuffer }> {
+  cppToolchainPromise ??= Promise.all([
+    fetchVerifiedGzipAsset(
+      ASSETS.clang.url,
+      ASSETS.clang.sha256,
+      ASSETS.clang.uncompressedSha256
+    ),
+    fetchVerifiedGzipAsset(
+      ASSETS.linker.url,
+      ASSETS.linker.sha256,
+      ASSETS.linker.uncompressedSha256
+    )
+  ]).then(([clang, linker]) => ({ clang, linker }));
+  return cppToolchainPromise;
 }
 
 async function runTool(
@@ -102,10 +119,9 @@ export async function compileCpp(
     );
   }
 
-  const [baseFs, clangBytes, linkerBytes] = await Promise.all([
+  const [baseFs, toolchain] = await Promise.all([
     getCppBaseFileSystem(),
-    fetchVerifiedAsset(ASSETS.clang.url, ASSETS.clang.sha256),
-    fetchVerifiedAsset(ASSETS.linker.url, ASSETS.linker.sha256)
+    getCppToolchain()
   ]);
 
   const fs: WASIFS = {
@@ -118,8 +134,8 @@ export async function compileCpp(
     }
   };
 
-  const clangUrl = bytesToBlobUrl(clangBytes, "application/wasm");
-  const linkerUrl = bytesToBlobUrl(linkerBytes, "application/wasm");
+  const clangUrl = bytesToBlobUrl(toolchain.clang, "application/wasm");
+  const linkerUrl = bytesToBlobUrl(toolchain.linker, "application/wasm");
 
   try {
     const compile = await runTool(clangUrl, "clang", [

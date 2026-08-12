@@ -1,6 +1,6 @@
 {
   "name": "local-lab-dsa-runtimes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Browser-native runtime adapters for DSA-focused C++, Java, Python and JavaScript execution",
   "type": "module",
   "license": "MIT",
